@@ -1,7 +1,16 @@
-const express = require('express');
+// const express = require('express');
+// const router = express.Router();
+// const fs = require('fs/promises');
+// require('dotenv').config();
+
+import express from 'express';
 const router = express.Router();
-const fs = require('fs/promises');
-require('dotenv').config();
+import * as fs from 'node:fs';
+import 'dotenv/config'
+import { DatabaseSync } from 'node:sqlite';
+import regression from 'regression';
+
+const db = new DatabaseSync('api/data.db');
 
 const TEST_TOKEN = process.env.TEST_API_TOKEN;
 
@@ -25,23 +34,46 @@ router.post('/', requireBearerToken, async (req, res) => {
 })
 
 router.get('/', async (req, res) => {   
+    let query = db.prepare('SELECT * from temp_log');
+    const latestLog = query.all();
 
-    const log = await fs.readFile('api/log.txt', 'utf8');
+    res.json(latestLog.map(entry => ({
+        loggedAt: entry.logged_at,
+        temp: entry.temp
+    })));
+})
 
-   const entries = log
-    .split('\n').filter(entry => entry != '')
-    .map(entry => {
-        const [date, temp] = entry.split(' - ');
-        return {
-            date: (new Date(date)).toISOString(),
-            temp: Number(temp)
-        }
+router.get('/status', async (req, res) => {
+
+    let query = db.prepare('SELECT * from temp_log ORDER BY id DESC LIMIT 1');
+    const latestLog = query.get();
+    const lastLogTime = new Date(latestLog.logged_at);
+
+    // Get the time an hour ago
+    const hourAgoDate = new Date(lastLogTime);
+    hourAgoDate.setMinutes(lastLogTime.getMinutes() - 60);
+
+    // Get the logs within the last hour
+    query = db.prepare('SELECT * from temp_log WHERE logged_at >= ? AND logged_at <= ?');
+    const previousHourLogs = query.all(hourAgoDate.toISOString(), lastLogTime.toISOString());
+
+
+    // Reformat the logs into a format that we can do a regression on 
+    const regressionSet = previousHourLogs.map(entry => {
+        const timeDifference = (new Date(entry.logged_at) - new Date(previousHourLogs[0].logged_at)) / 1000 / 60 / 60;
+        return [timeDifference, entry.temp]
     })
 
-    res.setHeader('Access-Control-Allow-Origin', '*')
-    res.set('Content-Type', 'application/json')
-    res.json(entries);
+    const {r2: tempChangeRate} = regression.linear(regressionSet);
+
+    const returnData = {
+        temp: latestLog.temp,
+        lastLogTime: latestLog.logged_at,
+        tempChangeRate
+    }
+
+    res.send(returnData)
 
 })
 
-module.exports = {router};
+export default router

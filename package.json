@@ -4,7 +4,7 @@
   "description": "",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "pm2 start ecosystem.config.js",
@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "regression": "^2.0.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14",

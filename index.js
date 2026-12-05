@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 
 // Start the http server
 const app = express();
@@ -10,8 +10,10 @@ const server = app.listen(port, () => {
 app.use(express.json());
 
 // Serve the api
-const apiRoutes = require('./api/api.js');
-app.use('/api',apiRoutes.router);
+
+import apiRouter from './api/api.js';
+// const apiRoutes = require('./api/api.js');
+app.use('/api', apiRouter);
 
 // Serve the site 
 // app.use('/', express.static('site'))
