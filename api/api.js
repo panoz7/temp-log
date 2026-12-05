@@ -28,7 +28,9 @@ function requireBearerToken(req, res, next) {
 
 router.post('/', requireBearerToken, async (req, res) => {
     const body = req.body;
-    await fs.appendFile('api/log.txt', `\n${new Date()} - ${body.temp}`)
+
+    let query = db.prepare('INSERT INTO temp_log (logged_at, temp, sensor_id) VALUES (?, ?, 1)');
+    query.run(new Date().toISOString(), body.temp);
     
     res.send();
 })
