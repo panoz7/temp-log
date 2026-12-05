@@ -64,12 +64,12 @@ router.get('/status', async (req, res) => {
         return [timeDifference, entry.temp]
     })
 
-    const {r2: tempChangeRate} = regression.linear(regressionSet);
-
+    const {equation} = regression.linear(regressionSet);
+    
     const returnData = {
         temp: latestLog.temp,
         lastLogTime: latestLog.logged_at,
-        tempChangeRate
+        tempChangeRate: equation[0]
     }
 
     res.send(returnData)
