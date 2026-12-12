@@ -10,10 +10,10 @@ const server = app.listen(port, () => {
 app.use(express.json());
 
 // Serve the api
-
 import apiRouter from './api/api.js';
-// const apiRoutes = require('./api/api.js');
 app.use('/api', apiRouter);
 
-// Serve the site 
-// app.use('/', express.static('site'))
+console.log(import.meta.dirname);
+
+// Serve the dashboard 
+app.use('/', express.static('dashboard/dist/dashboard/browser'))

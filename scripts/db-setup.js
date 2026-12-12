@@ -22,8 +22,6 @@ db.exec(query);
 // Load the old date
 const oldData = fs.readFileSync(path.join(import.meta.dirname, '../', 'api', 'log.txt'), 'utf8');
 
-
-
 const entries = oldData
 .split('\n').filter(entry => entry != '')
 .map(entry => {

@@ -35,9 +35,15 @@ router.post('/', requireBearerToken, async (req, res) => {
     res.send();
 })
 
-router.get('/', async (req, res) => {   
-    let query = db.prepare('SELECT * from temp_log');
-    const latestLog = query.all();
+router.get('/log', async (req, res) => {   
+    const includeHours = Number(req.query.hours || 24);
+
+    // Get the time an hour ago
+    const startTime = new Date();
+    startTime.setHours(startTime.getHours() - includeHours);
+
+    let query = db.prepare('SELECT * from temp_log WHERE logged_at >= ?');
+    const latestLog = query.all(startTime.toISOString());
 
     res.json(latestLog.map(entry => ({
         loggedAt: entry.logged_at,
