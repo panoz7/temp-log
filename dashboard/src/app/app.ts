@@ -16,8 +16,8 @@ export class App {
   protected readonly title = signal('dashboard');
   http = inject(HttpClient);
 
-  status = toSignal(this.http.get<undefined>('/api/status'));
-  log = toSignal(this.http.get<undefined>('/api/log?hours='))
+  status = toSignal(this.http.get<undefined>('api/status'));
+  log = toSignal(this.http.get<undefined>('api/log?hours='))
 
   chart = signal<Highcharts.Chart | undefined>(undefined);
 
