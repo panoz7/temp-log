@@ -35,6 +35,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/temp-log/",
               "budgets": [
                 {
                   "type": "initial",
