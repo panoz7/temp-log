@@ -1,0 +1,7 @@
+{{ status() | json }}
+
+<highcharts-chart
+      [options]="chartOptions"
+      (chartInstance)="chart.set($event)"
+      class="chart"
+    />
