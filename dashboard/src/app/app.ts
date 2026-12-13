@@ -16,13 +16,30 @@ export class App {
   protected readonly title = signal('dashboard');
   http = inject(HttpClient);
 
-  status = toSignal(this.http.get<any>('api/status'));
-  log = toSignal(this.http.get<undefined>('api/log?hours=24'))
+  status = signal<any | undefined>(undefined)
+  log = signal<any | undefined>(undefined)
 
   chart = signal<Highcharts.Chart | undefined>(undefined);
 
   chartRange = [24, 12, 6, 2, 1];
   currentChartRange = signal<number>(this.chartRange[0])
+
+
+  getApiData():void {
+
+    console.log('loading data')
+
+    this.http.get<any>('api/status').subscribe(data => {
+      this.status.set(data);
+    });
+
+    this.http.get<undefined>('api/log?hours=24').subscribe(data => {
+      this.log.set(data);
+    })
+
+
+  }
+
 
   lastUpdated = computed(() => {
     const status = this.status();
@@ -124,6 +141,12 @@ export class App {
 
 
   ngOnInit() {
+    this.getApiData();
+
+    // Refresh the data every minute
+    setInterval(() => {
+      this.getApiData();
+    }, 60000)
   }
 
 

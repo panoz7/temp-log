@@ -16,6 +16,8 @@
 
     <h1>{{currentChartRange()}}</h1>
 
+    <button (click)="getApiData()">Load Data</button>
+
     {{ status() | json }}
 }
 

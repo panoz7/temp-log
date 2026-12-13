@@ -75,7 +75,7 @@ router.get('/status', async (req, res) => {
     const {equation} = regression.linear(regressionSet);
     
     const returnData = {
-        temp: latestLog.temp,
+        temp: Math.round(latestLog.temp * 10)/10,
         lastLogTime: latestLog.logged_at,
         tempChangeRate: equation[0]
     }
