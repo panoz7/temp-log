@@ -1,7 +1,21 @@
-{{ status() | json }}
 
-<highcharts-chart
-      [options]="chartOptions"
-      (chartInstance)="chart.set($event)"
-      class="chart"
+
+@if (status() && log()) {
+    <h2>{{ status().temp }}°</h2>
+    <p>{{lastUpdated()}}</p>
+
+
+    <highcharts-chart
+        [options]="chartOptions"
+        (chartInstance)="chart.set($event)"
+        class="chart"
     />
+
+    <label for="timeRange">Chart Range</label>
+    <input type="range" id="timeRange" min="1" max="24" step="1" [value]="currentChartRange()" (input)="updateRange($event)">
+
+    <h1>{{currentChartRange()}}</h1>
+
+    {{ status() | json }}
+}
+
