@@ -3,13 +3,93 @@
     width: 100%;
     height: 100%;
     box-sizing: border-box;
-    padding: 10px;
-    background-color: #222;
-    color: white;
+    padding: 15px;
 }
+
+div.header {
+
+    margin-bottom: 20px;
+
+    h2 {
+        font-family: var(--font-family-doto);
+        font-size: 60px;
+        margin: 10px 0 0 0;
+        padding: 0 0 0 0;
+        border-bottom: 2px var(--font-color) dotted;
+    }
+
+    p {
+        margin: 10px 0 10px 0;
+        padding: 0;
+        font-size: 14px;
+    }
+
+}
+
+
 
 highcharts-chart {
     display: block;
     width: 100%;
     height: 300px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+
+        border-bottom: 2px var(--font-color) dotted;
+}
+
+#last-updated {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    
+
+    &:before {
+        content: "";
+        width: 15px;
+        height: 15px;
+        background-color: var(--font-color);
+        display: inline-block;
+        mask-image: url(../assets/images/updated-icon.svg);
+        mask-size:contain;
+        position: relative;
+        top: -1px;
+    }
+}
+
+fieldset {
+
+
+
+    display: flex;
+    gap: 10px;
+    outline: none;
+    padding: 0;
+    border: none;
+    align-items: center;
+
+    div {
+        border: 1px solid black;
+
+        &:hover {
+            background-color: #eee;
+        }
+    }
+
+    div:has(input:checked) {
+        background-color: var(--font-color);
+        color: var(--background-color);
+    }
+
+    input {
+        display: none;
+    }
+
+    label {
+        padding: 8px 10px;
+        display: flex;
+    }
+
+
+
 }

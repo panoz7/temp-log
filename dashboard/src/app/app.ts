@@ -47,20 +47,39 @@ export class App {
     const lastLogTime = new Date(status.lastLogTime);
     const currentTime = new Date();
 
-    const timeDifference = (currentTime.getTime() - lastLogTime.getTime()) / 1000;
+    const timeDifferenceSeconds = (currentTime.getTime() - lastLogTime.getTime()) / 1000;
 
-    if (timeDifference < 60) {
-      return `${Math.round(timeDifference)} seconds ago`
+    if (timeDifferenceSeconds < 60) {
+      return `${Math.round(timeDifferenceSeconds)} sec ago`
     }
 
-    else {
-      return `${ Math.round(timeDifference / 60)} minutes ago`
+    const timeDifferenceMinutes = timeDifferenceSeconds / 60;
+
+    if (timeDifferenceMinutes < 60) {
+      return `${Math.round(timeDifferenceMinutes)} min ago`
     }
+
+    const timeDifferenceHours = timeDifferenceMinutes / 60;
+
+    if (timeDifferenceHours < 24) {
+      return `${Math.round(timeDifferenceHours)} hrs ago`
+    } 
+
+    const timeDifferenceDays = timeDifferenceHours / 24;
+    return `${ Math.round(timeDifferenceDays)} days ago`
+    
 
   })
 
   chartOptions: Highcharts.Options = {
     chart : {
+      backgroundColor: 'transparent',
+      spacing: [5, 0, 0, 0],
+      style: {
+            fontFamily: 'Courier New',
+            color: 'var(--font-color)',
+
+        }
       // width: 200
     },
     title: {
@@ -71,21 +90,33 @@ export class App {
         data: [],
         type: 'line',
         showInLegend: false,
+        color: 'var(--font-color)'
       },
     ],
     xAxis: {
       type: 'datetime',
+      lineColor: 'var(--font-color)',
+      tickColor: 'var(--font-color)',
       labels: {
-        format: '{value: %H:%M}'
+        format: '{value: %H:%M}',
+        style: {
+          color: 'var(--font-color)'
+        }
       }
     },
     yAxis: {
       minRange: 3,
+      gridLineDashStyle: 'Dot',
+      gridLineWidth: 1,
+      gridLineColor: 'var(--font-color)',
       title: {
             text: undefined
         },
       labels: {
         format: '{value}°',
+        style: {
+          color: 'var(--font-color)'
+        }
       }
     },
     time: {
@@ -115,6 +146,13 @@ export class App {
 
 
         chart.series[0].setData(data, true)
+
+        chart.xAxis[0].update({
+          max: (new Date()).toISOString()
+        })
+
+
+        // chart.xAxis[0].max = (new Date()).toISOString();
       
         // chart.xAxis[0].addPlotLine({
         //   id: 'dynamic-line',

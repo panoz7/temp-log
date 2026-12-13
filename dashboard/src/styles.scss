@@ -1,5 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource-variable/doto';
+@use '@fontsource-variable/jetbrains-mono';
+
+
+:root {
+    --font-family-doto: 'JetBrains Mono Variable', 'Courier New', Courier, monospace;
+    --background-color: white;
+    --font-color: black;
+}
+
+
 body {
     margin: 0;
     // background: linear-gradient(#9bbb67, #74b372);
+    font-family: 'JetBrains Mono Variable', 'Courier New', Courier, monospace;
+    background-color: var(--background-color);
+    color: var(--font-color);
+
 }

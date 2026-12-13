@@ -1,8 +1,10 @@
 
 
 @if (status() && log()) {
+    <div class="header">
     <h2>{{ status().temp }}°</h2>
-    <p>{{lastUpdated()}}</p>
+    <p id="last-updated">{{lastUpdated()}}</p>
+    </div>
 
 
     <highcharts-chart
@@ -11,13 +13,33 @@
         class="chart"
     />
 
-    <label for="timeRange">Chart Range</label>
+    <fieldset>
+        <span><legend>Chart Range:</legend></span>
+        @for(hours of chartRange; track $index) {
+            <div>
+                <input 
+                    type="radio" 
+                    [id]="'time-range-'+hours" 
+                    [value]="hours"
+                    name="time-range" 
+                    [checked]="hours == currentChartRange()"
+                    (change)="updateRange($event)"
+                >
+                <label [for]="'time-range-'+hours">{{hours}}h</label>
+            </div>
+        }
+    </fieldset>
+
+
+
+
+    <!-- <label for="timeRange">Chart Range</label>
     <input type="range" id="timeRange" min="1" max="24" step="1" [value]="currentChartRange()" (input)="updateRange($event)">
 
     <h1>{{currentChartRange()}}</h1>
 
     <button (click)="getApiData()">Load Data</button>
 
-    {{ status() | json }}
+    {{ status() | json }} -->
 }
 
