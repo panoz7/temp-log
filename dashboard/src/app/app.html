@@ -3,7 +3,18 @@
 @if (status() && log()) {
     <div class="header">
     <h2>{{ status().temp }}°</h2>
-    <p id="last-updated">{{lastUpdated()}}</p>
+
+    <ul>
+        <li id="last-updated">{{lastUpdated()}}</li>
+        <li 
+            id="change-rate" 
+            [class.positive]="status().tempChangeRate > 0" 
+            [class.negative]="status().tempChangeRate < 0"
+        >
+            {{status().tempChangeRate}}°/h
+        </li>
+    </ul>
+
     </div>
 
 
@@ -40,6 +51,8 @@
 
     <button (click)="getApiData()">Load Data</button>
 
-    {{ status() | json }} -->
+        {{ status() | json }} 
+-->
+
 }
 

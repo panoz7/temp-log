@@ -148,7 +148,8 @@ export class App {
         chart.series[0].setData(data, true)
 
         chart.xAxis[0].update({
-          max: (new Date()).toISOString()
+          max: (new Date()).toISOString(),
+          min: startTime.toISOString()
         })
 
 
