@@ -39,7 +39,7 @@ div.header {
                 border: none;
             }
 
-            #last-updated {
+            &#last-updated {
                 display: flex;
                 align-items: center;
                 gap: 5px;
@@ -56,7 +56,8 @@ div.header {
                 }
             }
 
-            #change-rate {
+            &#change-rate {
+
                 &.positive:before {
                     content: "↑"
                 }
