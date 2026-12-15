@@ -10,4 +10,4 @@ SERVER=root@griffinfriedman.com
 rsync -avz --delete dashboard/dist/dashboard/browser/ root@griffinfriedman.com:/var/www/temp-log/dashboard/dist/dashboard/browser
 
 # Update and restart the API
-ssh "$SERVER" 'cd /var/www/temp-log && git pull && pm2 restart temp-log'
+ssh "$SERVER" 'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && cd /var/www/temp-log && git pull && pm2 restart temp-log'
