@@ -60,13 +60,16 @@ export class App {
     }
 
     const timeDifferenceHours = timeDifferenceMinutes / 60;
+    const timeDifferenceHoursRounded = Math.round(timeDifferenceHours);
 
     if (timeDifferenceHours < 24) {
-      return `${Math.round(timeDifferenceHours)} hrs ago`
+      return `${timeDifferenceHoursRounded} hr${timeDifferenceHoursRounded == 1 ? '' : 's'} ago`
     } 
 
     const timeDifferenceDays = timeDifferenceHours / 24;
-    return `${ Math.round(timeDifferenceDays)} days ago`
+    const timeDifferenceDaysRounded = Math.round(timeDifferenceDays);
+
+    return `${timeDifferenceDaysRounded} day${timeDifferenceDaysRounded ==1 ? '' : 's'} ago`
     
 
   })
