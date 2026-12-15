@@ -4,7 +4,7 @@ set -euo pipefail
 SERVER=root@griffinfriedman.com
 
 # Build the angular app
-(cd client && npm run build)
+(cd dashboard && npm run build)
 
 # Copy over the angular dist
 rsync -avz --delete dashboard/dist/dashboard/browser/ root@griffinfriedman.com:/var/www/temp-log/dashboard/dist/dashboard/browser

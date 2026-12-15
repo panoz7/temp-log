@@ -11,7 +11,8 @@
     "devStart": "nodemon index.js",
     "logs": "pm2 logs",
     "stop": "pm2 stop all",
-    "restart": "pm2 restart all"
+    "restart": "pm2 restart all",
+    "deploy": "zsh scripts/deploy.sh"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
