@@ -1,4 +1,5 @@
 import express from 'express';
+import * as path from 'node:path';
 
 // Start the http server
 const app = express();
@@ -13,7 +14,11 @@ app.use(express.json());
 import apiRouter from './api/api.js';
 app.use('/api', apiRouter);
 
-console.log(import.meta.dirname);
-
 // Serve the dashboard 
-app.use('/', express.static('dashboard/dist/dashboard/browser'))
+const distPath = path.join(import.meta.dirname, 'dashboard/dist/dashboard/browser');
+app.use('/', express.static(distPath))
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || !req.accepts('html')) return next();
+  res.sendFile(path.join(distPath, 'index.html'));
+});
