@@ -25,25 +25,84 @@ function requireBearerToken(req, res, next) {
   next();
 }
 
+function addSensor(mac_address) {
+    try {
+        // Start a new transaction
+        db.exec('BEGIN');
+
+        // Add the sensor
+        const insertQuery = db.prepare(`INSERT INTO sensors (mac_address) VALUES (?);`);
+        const insert = insertQuery.run(mac_address);
+
+
+        // Use its ID to populate a default name
+        const sensorId = insert.lastInsertRowid;
+        const updateQuery = db.prepare('UPDATE sensors SET name = ? WHERE id = ?')
+        updateQuery.run(`Sensor ${sensorId}`, sensorId)
+
+        // Complete the transaction
+        db.exec("COMMIT");
+
+        return sensorId
+
+    } catch(e) {
+        console.log(e);
+        db.exec("ROLLBACK");
+        return null;
+    }
+}
 
 router.post('/', requireBearerToken, async (req, res) => {
     const body = req.body;
 
-    let query = db.prepare('INSERT INTO temp_log (logged_at, temp, sensor_id) VALUES (?, ?, 1)');
-    query.run(new Date().toISOString(), body.temp);
-    
-    res.send();
+    // Get the device's id using the mac address which is sent as the device property
+    let sensorQuery = db.prepare('SELECT * from sensors WHERE mac_address = ?');
+    let sensorData = sensorQuery.get(body.device);
+
+    // Grab the sensor id (add the sensor if it doesn't exist already in the db)
+    const sensorId = sensorData ? sensorData.id : addSensor(body.device);
+
+    if (sensorId) {
+        // Use the sensor id to log the temp
+        let query = db.prepare('INSERT INTO temp_log (logged_at, temp, sensor_id) VALUES (?, ?, ?)');
+        query.run(new Date().toISOString(), body.temp, sensorId);
+
+        console.log(`logged - device: ${sensorId}, temp: ${body.temp}`)
+
+        res.send();
+    }
+
 })
 
-router.get('/log', async (req, res) => {   
+router.get('/sensors', async (req, res) => {
+
+    let query = db.prepare(`
+        SELECT s.*, l.temp, l.logged_at from sensors as s
+        LEFT JOIN temp_log as l 
+        ON l.id = (
+            SELECT l2.id
+            FROM temp_log as l2
+            WHERE l2.sensor_id = s.id
+            ORDER BY l2.id DESC
+            LIMIT 1
+        )
+    `)
+    const sensors = query.all();
+
+    res.send(sensors);
+
+})
+
+router.get('/log/:sensorId', async (req, res) => {   
     const includeHours = Number(req.query.hours || 24);
+    const sensorId = req.params.sensorId
 
     // Get the time an hour ago
     const startTime = new Date();
     startTime.setHours(startTime.getHours() - includeHours);
 
-    let query = db.prepare('SELECT * from temp_log WHERE logged_at >= ?');
-    const latestLog = query.all(startTime.toISOString());
+    let query = db.prepare('SELECT * from temp_log WHERE logged_at >= ? AND sensor_id = ?');
+    const latestLog = query.all(startTime.toISOString(), sensorId);
 
     res.json(latestLog.map(entry => ({
         loggedAt: entry.logged_at,
@@ -51,20 +110,31 @@ router.get('/log', async (req, res) => {
     })));
 })
 
-router.get('/status', async (req, res) => {
+router.get('/status/:sensorId', async (req, res) => {
+    const sensorId = req.params.sensorId
 
-    let query = db.prepare('SELECT * from temp_log ORDER BY id DESC LIMIT 1');
-    const latestLog = query.get();
+    let query = db.prepare('SELECT * from temp_log WHERE sensor_id = ? ORDER BY id DESC LIMIT 1');
+    const latestLog = query.get(sensorId);
+
+    // If there isn't any logs for that sensor return a 404
+    if (!latestLog) {
+        res.status(404);
+        res.json({
+            error: `No data found for sensor ${sensorId}`
+        })
+        return;
+    }
+
+    // Get the time of the last log
     const lastLogTime = new Date(latestLog.logged_at);
 
-    // Get the time an hour ago
+    // Get the time an hour before that
     const hourAgoDate = new Date(lastLogTime);
     hourAgoDate.setMinutes(lastLogTime.getMinutes() - 60);
 
-    // Get the logs within the last hour
-    query = db.prepare('SELECT * from temp_log WHERE logged_at >= ? AND logged_at <= ?');
-    const previousHourLogs = query.all(hourAgoDate.toISOString(), lastLogTime.toISOString());
-
+    // Get the logs within that time frame
+    query = db.prepare('SELECT * from temp_log WHERE logged_at >= ? AND logged_at <= ? AND sensor_id = ?');
+    const previousHourLogs = query.all(hourAgoDate.toISOString(), lastLogTime.toISOString(), sensorId);
 
     // Reformat the logs into a format that we can do a regression on 
     const regressionSet = previousHourLogs.map(entry => {

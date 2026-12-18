@@ -1,0 +1,66 @@
+<select (change)="changeSensor($event)">
+    @for (sensor of sensors$(); track sensor.id ) {
+        <option
+            [value]="sensor.id";
+            [selected]="sensor.id == sensorId()"
+        >{{ sensor.name }}</option>
+    }
+</select>
+
+
+@if (status() && log()) {
+    <div class="header">
+    <h2>{{ status().temp }}°</h2>
+
+    <ul>
+        <li id="last-updated">{{lastUpdated()}}</li>
+        <li 
+            id="change-rate" 
+            [class.positive]="status().tempChangeRate > 0" 
+            [class.negative]="status().tempChangeRate < 0"
+        >
+            {{status().tempChangeRate}}°/h
+        </li>
+    </ul>
+
+    </div>
+
+
+    <highcharts-chart
+        [options]="chartOptions"
+        (chartInstance)="chart.set($event)"
+        class="chart"
+    />
+
+    <fieldset>
+        <span><legend>Chart Range:</legend></span>
+        @for(hours of chartRange; track $index) {
+            <div>
+                <input 
+                    type="radio" 
+                    [id]="'time-range-'+hours" 
+                    [value]="hours"
+                    name="time-range" 
+                    [checked]="hours == currentChartRange()"
+                    (change)="updateRange($event)"
+                >
+                <label [for]="'time-range-'+hours">{{hours}}h</label>
+            </div>
+        }
+    </fieldset>
+
+
+
+
+    <!-- <label for="timeRange">Chart Range</label>
+    <input type="range" id="timeRange" min="1" max="24" step="1" [value]="currentChartRange()" (input)="updateRange($event)">
+
+    <h1>{{currentChartRange()}}</h1>
+
+    <button (click)="getApiData()">Load Data</button>
+
+        {{ status() | json }} 
+-->
+
+}
+

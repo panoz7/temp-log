@@ -1,0 +1,7 @@
+<ul>
+@for (sensor of sensors$(); track sensor.id) {
+    <li>
+        <a [routerLink]="['sensor', sensor.id]"><h2>{{sensor.name}} ({{sensor.temp}})</h2></a>
+    </li>
+}
+</ul>
