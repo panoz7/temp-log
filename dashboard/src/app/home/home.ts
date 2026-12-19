@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { ApiService, Sensor } from '../services/api-service';
 import { RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

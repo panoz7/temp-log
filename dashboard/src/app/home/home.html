@@ -12,7 +12,7 @@
             <p class="last-updated">{{ getTimeSinceLastUpdate(sensor.loggedAt) }}</p>
         </div>
         <div class="temp">
-            {{ sensor.temp }}°
+            {{ sensor.temp | number:'1.1-1'}}°
         </div>
         </a>
 
