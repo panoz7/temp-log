@@ -57,33 +57,9 @@ protected readonly title = signal('dashboard');
     const status = this.status();
 
     const lastLogTime = new Date(status.lastLogTime);
-    const currentTime = new Date();
-
-    const timeDifferenceSeconds = (currentTime.getTime() - lastLogTime.getTime()) / 1000;
-
-    if (timeDifferenceSeconds < 60) {
-      return `${Math.round(timeDifferenceSeconds)} sec ago`
-    }
-
-    const timeDifferenceMinutes = timeDifferenceSeconds / 60;
-
-    if (timeDifferenceMinutes < 60) {
-      return `${Math.round(timeDifferenceMinutes)} min ago`
-    }
-
-    const timeDifferenceHours = timeDifferenceMinutes / 60;
-    const timeDifferenceHoursRounded = Math.round(timeDifferenceHours);
-
-    if (timeDifferenceHours < 24) {
-      return `${timeDifferenceHoursRounded} hr${timeDifferenceHoursRounded == 1 ? '' : 's'} ago`
-    } 
-
-    const timeDifferenceDays = timeDifferenceHours / 24;
-    const timeDifferenceDaysRounded = Math.round(timeDifferenceDays);
-
-    return `${timeDifferenceDaysRounded} day${timeDifferenceDaysRounded ==1 ? '' : 's'} ago`
+    const now = new Date();
+    return this.apiService.getTimeSinceString(lastLogTime, now);
     
-
   })
 
   chartOptions: Highcharts.Options = {

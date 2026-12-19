@@ -1,12 +1,31 @@
-:host {
-    display: block;
-    width: 100%;
-    max-width: 600px;
-    margin: 0px auto;
-    height: 100%;
-    box-sizing: border-box;
-    padding: 15px;
+// :host {
+//     display: block;
+//     width: 100%;
+//     max-width: 600px;
+//     margin: 0px auto;
+//     height: 100%;
+//     box-sizing: border-box;
+//     padding: 15px;
+// }
+
+div.navigation {
+    display: flex;
+    gap: 15px;
 }
+
+a.home-link {
+    width: 28px;
+    height: 28px;
+    background-color: black;
+    display: block;
+    background-color: var(--font-color);
+    display: block;
+    mask-image: url(../../assets/images/home-icon.svg);
+    mask-size:contain;
+    position: relative;
+    
+}
+
 
 select {
     appearance: base-select;
@@ -47,23 +66,6 @@ div.header {
             &:last-child {
                 padding: 0;
                 border: none;
-            }
-
-            &#last-updated {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                
-                &:before {
-                    content: "";
-                    width: 15px;
-                    height: 15px;
-                    background-color: var(--font-color);
-                    display: inline-block;
-                    mask-image: url(../../assets/images/updated-icon.svg);
-                    mask-size:contain;
-                    position: relative;
-                }
             }
 
             &#change-rate {

@@ -1,11 +1,14 @@
-<select (change)="changeSensor($event)">
-    @for (sensor of sensors$(); track sensor.id ) {
-        <option
-            [value]="sensor.id";
-            [selected]="sensor.id == sensorId()"
-        >{{ sensor.name }}</option>
-    }
-</select>
+<div class="navigation">
+    <a [routerLink]="['']" class="home-link"></a>
+    <select (change)="changeSensor($event)">
+        @for (sensor of sensors$(); track sensor.id ) {
+            <option
+                [value]="sensor.id";
+                [selected]="sensor.id == sensorId()"
+            >{{ sensor.name }}</option>
+        }
+    </select>
+</div>
 
 
 @if (status() && log()) {
@@ -13,7 +16,7 @@
     <h2>{{ status().temp }}°</h2>
 
     <ul>
-        <li id="last-updated">{{lastUpdated()}}</li>
+        <li class="last-updated">{{lastUpdated()}}</li>
         <li 
             id="change-rate" 
             [class.positive]="status().tempChangeRate > 0" 

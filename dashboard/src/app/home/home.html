@@ -1,7 +1,23 @@
+<div class="header">
+    <h1>Temp Logger</h1>
+</div>
+
+
 <ul>
 @for (sensor of sensors$(); track sensor.id) {
     <li>
-        <a [routerLink]="['sensor', sensor.id]"><h2>{{sensor.name}} ({{sensor.temp}})</h2></a>
+        <a [routerLink]="['sensor', sensor.id]">
+        <div class="name">
+            <h2>{{sensor.name}}</h2>
+            <p class="last-updated">{{ getTimeSinceLastUpdate(sensor.loggedAt) }}</p>
+        </div>
+        <div class="temp">
+            {{ sensor.temp }}°
+        </div>
+        </a>
+
+
+        <!-- <a [routerLink]="['sensor', sensor.id]"><h2>{{sensor.name}} ({{sensor.temp}})</h2></a> -->
     </li>
 }
 </ul>

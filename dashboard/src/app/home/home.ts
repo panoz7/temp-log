@@ -13,11 +13,20 @@ export class Home {
   apiService = inject(ApiService);
   sensors$ = signal<Sensor[]>([])
 
+
   ngOnInit() {
 
     // Load the list of sensors from the API
     this.apiService.loadSensors()
       .subscribe(sensors => this.sensors$.set(sensors))
+  }
+
+  getTimeSinceLastUpdate(lastLogTime?: Date): string {
+    if (!lastLogTime) {
+      return ""
+    }
+
+    return this.apiService.getTimeSinceString(lastLogTime, new Date())
   }
 
 
