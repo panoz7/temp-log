@@ -17,9 +17,20 @@ export class Home {
   ngOnInit() {
 
     // Load the list of sensors from the API
+    this.getApiData();
+
+    // And refresh it every minute
+    setInterval(() => {
+      this.getApiData();
+    }, 60000)
+  }
+
+  getApiData() {
+    console.log('loading updated sensor data')
     this.apiService.loadSensors()
       .subscribe(sensors => this.sensors$.set(sensors))
   }
+
 
   getTimeSinceLastUpdate(lastLogTime?: Date): string {
     if (!lastLogTime) {
