@@ -13,7 +13,7 @@
 
 @if (status() && log()) {
     <div class="header">
-    <h2>{{ status().temp }}°</h2>
+    <h2>{{ status().temp | number:'1.1-1'}}°</h2>
 
     <ul>
         <li class="last-updated">{{lastUpdated()}}</li>

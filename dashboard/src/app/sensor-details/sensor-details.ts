@@ -1,4 +1,4 @@
-import { JsonPipe } from '@angular/common';
+import { DecimalPipe, JsonPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,7 +8,7 @@ import { ApiService, Sensor } from '../services/api-service';
 
 @Component({
   selector: 'app-sensor-details',
-  imports: [HighchartsChartComponent, RouterLink],
+  imports: [HighchartsChartComponent, RouterLink, DecimalPipe],
   templateUrl: './sensor-details.html',
   styleUrl: './sensor-details.scss',
 })
