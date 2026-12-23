@@ -113,7 +113,19 @@ router.get('/log/:sensorId', async (req, res) => {
 router.get('/status/:sensorId', async (req, res) => {
     const sensorId = req.params.sensorId
 
-    let query = db.prepare('SELECT * from temp_log WHERE sensor_id = ? ORDER BY id DESC LIMIT 1');
+    let query = db.prepare('SELECT * FROM sensors WHERE id = ? LIMIT 1');
+    const sensorInfo = query.get(sensorId);
+
+    // If that sensor doesn't exist, return a 404
+    if (!sensorInfo) {
+        res.status(404);
+        res.json({
+            error: `No sensor with id ${sensorId} found`
+        })
+        return;
+    }
+
+    query = db.prepare('SELECT * from temp_log WHERE sensor_id = ? ORDER BY id DESC LIMIT 1');
     const latestLog = query.get(sensorId);
 
     // If there isn't any logs for that sensor return a 404
@@ -145,6 +157,7 @@ router.get('/status/:sensorId', async (req, res) => {
     const {equation} = regression.linear(regressionSet);
     
     const returnData = {
+        sensorName: sensorInfo.name,
         temp: Math.round(latestLog.temp * 10)/10,
         lastLogTime: latestLog.logged_at,
         tempChangeRate: equation[0]
