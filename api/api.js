@@ -69,7 +69,14 @@ router.post('/', requireBearerToken, async (req, res) => {
         let query = db.prepare(`INSERT INTO temp_log 
             (logged_at, temp, sensor_id, uptime_ms, rssi, reset_reason) 
             VALUES (?, ?, ?, ?, ?, ?)`);
-        query.run(new Date().toISOString(), body.temp, sensorId, body.uptime_ms, body.rssi, body.reset_reason);
+        query.run(
+            new Date().toISOString(), 
+            body.temp, 
+            sensorId, 
+            body.uptime_ms | null, 
+            body.rssi | null, 
+            body.reset_reason |null
+        );
 
         console.log(`logged - device: ${sensorId}, temp: ${body.temp}, uptime_ms: ${body.uptime_ms}, rssi: ${body.rssi}, reset_reason: ${body.reset_reason}`)
 
