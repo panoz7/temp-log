@@ -59,15 +59,19 @@ router.post('/', requireBearerToken, async (req, res) => {
     let sensorQuery = db.prepare('SELECT * from sensors WHERE mac_address = ?');
     let sensorData = sensorQuery.get(body.device);
 
+    console.log(body);
+
     // Grab the sensor id (add the sensor if it doesn't exist already in the db)
     const sensorId = sensorData ? sensorData.id : addSensor(body.device);
 
     if (sensorId) {
         // Use the sensor id to log the temp
-        let query = db.prepare('INSERT INTO temp_log (logged_at, temp, sensor_id) VALUES (?, ?, ?)');
-        query.run(new Date().toISOString(), body.temp, sensorId);
+        let query = db.prepare(`INSERT INTO temp_log 
+            (logged_at, temp, sensor_id, uptime_ms, rssi, reset_reason) 
+            VALUES (?, ?, ?, ?, ?, ?)`);
+        query.run(new Date().toISOString(), body.temp, sensorId, body.uptime_ms, body.rssi, body.reset_reason);
 
-        console.log(`logged - device: ${sensorId}, temp: ${body.temp}`)
+        console.log(`logged - device: ${sensorId}, temp: ${body.temp}, uptime_ms: ${body.uptime_ms}, rssi: ${body.rssi}, reset_reason: ${body.reset_reason}`)
 
         res.send();
     }
@@ -106,7 +110,10 @@ router.get('/log/:sensorId', async (req, res) => {
 
     res.json(latestLog.map(entry => ({
         loggedAt: entry.logged_at,
-        temp: entry.temp
+        temp: entry.temp,
+        rssi: entry.rssi,
+        uptime: entry.uptime_ms,
+        resetReason: entry.reset_reason
     })));
 })
 
