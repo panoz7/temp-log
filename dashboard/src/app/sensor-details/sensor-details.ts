@@ -1,4 +1,4 @@
-import { DecimalPipe, JsonPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, JsonPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,7 +8,7 @@ import { ApiService, Sensor } from '../services/api-service';
 
 @Component({
   selector: 'app-sensor-details',
-  imports: [HighchartsChartComponent, RouterLink, DecimalPipe],
+  imports: [HighchartsChartComponent, RouterLink, DecimalPipe, DatePipe],
   templateUrl: './sensor-details.html',
   styleUrl: './sensor-details.scss',
 })
@@ -31,6 +31,17 @@ protected readonly title = signal('dashboard');
 
   sensors$ = signal<Sensor[]>([])
 
+  
+  reverseChronoLog$ = computed(() => {
+    const range = this.currentChartRange();
+    const startTime = new Date();
+    startTime.setHours(startTime.getHours() - range);
+
+    return this.log()
+      .filter((entry: any) => entry.loggedAt >= startTime.toISOString())
+      .sort((a: any, b: any) => a > b);
+  })
+
 
   getApiData():void {
 
@@ -46,10 +57,6 @@ protected readonly title = signal('dashboard');
         this.log.set(data);
       })
     }
-
-
-
-
   }
 
 

@@ -53,7 +53,20 @@
     </fieldset>
 
 
+    <table>
+        <thead>
+            <tr><th>Time</th><th>Temp</th><th>Reset</th><th>RSSI</th><th>Uptime</th></tr>
+        </thead>
+        <tbody>
+            @for (entry of reverseChronoLog$(); track $index) {
+                <tr><td>{{entry.loggedAt | date:'yyyy-MM-dd HH:mm:ss'}}</td><td>{{entry.temp}}</td><td>{{entry.resetReason}}</td><td>{{entry.rssi}}</td><td>{{entry.uptime}}</td></tr>
+            }
 
+
+
+        </tbody>
+
+    </table>
 
     <!-- <label for="timeRange">Chart Range</label>
     <input type="range" id="timeRange" min="1" max="24" step="1" [value]="currentChartRange()" (input)="updateRange($event)">

@@ -139,3 +139,34 @@ fieldset {
 
 
 }
+
+
+table {
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 25px;
+    width: 100%;
+
+    thead {
+        position: sticky;
+        top: 0;
+        background-color: var(--background-color);
+    
+        tr {
+
+            border-bottom: 1px solid var(--font-color);
+        }
+    }
+
+    tr td, tr th {
+        padding: 5px 15px;
+
+        &:first-child {
+            padding-left: 0;
+        }
+    }
+
+    th {
+        text-align: left;
+    }
+}
